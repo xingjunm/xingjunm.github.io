@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Every Prompt Is a Program | Xingjun Ma</title>
+<meta content="We built large language models to talk. What we actually built is something stranger: a machine that quietly translates the world into code, reasons over it, and translates back." name="description"/>
+<meta content="Xingjun Ma" name="author"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#111111" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="Every Prompt Is a Program | Xingjun Ma" property="og:title"/>
+<meta content="We built large language models to talk. What we actually built is something stranger: a machine that quietly translates the world into code, reasons over it, and translates back." property="og:description"/>
+<meta content="article" property="og:type"/>
+<link href="../favicon.ico?v=2" rel="icon" sizes="16x16 32x32 48x48 64x64" type="image/x-icon"/><link href="../assets/img/favicon.svg?v=2" rel="icon" sizes="any" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&amp;family=Libre+Franklin:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/academic.css" rel="stylesheet"/>
+</head>
+<body class="post-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><nav aria-label="Main navigation" class="site-nav">
+<a class="wordmark" href="../index.html">Xingjun Ma</a>
+<div class="nav-links"><a href="../index.html">Home</a><a href="../publications.html">Publications</a><a aria-current="page" href="../blog.html">Blog</a><a href="../alumni.html">Alumni</a></div>
+</nav></header>
+<main class="site-main" id="main-content" tabindex="-1">
+<article class="post">
+<header class="post-header"><span class="kicker">Essay · On language models</span><h1>Every Prompt Is a Program</h1><p class="dek">We built large language models to talk. What we actually built is something stranger: a machine that quietly translates the world into code, reasons over it, and translates back.</p>
+<p class="byline">By Xingjun Ma · <time datetime="2026-11-25">25 November 2026</time></p></header>
+<figure class="post-figure"><img alt="" height="600" src="../assets/img/blog/every-prompt-is-a-program.svg" width="1200"/></figure>
+<div class="post-body">
+<p>The popular picture of a large language model is a very well-read conversationalist: it has absorbed the internet, and now it chats. That picture is comfortable, and I think it is wrong. A language model is not, at heart, a talker. It is a translator, and the language it translates <em>into</em> is not English or Chinese. It is code.</p>
+
+<p>Watch what a strong model does with a hard question. It does not reach for eloquence. It decomposes. It names the quantities, fixes the constraints, sets up cases, iterates, checks a boundary condition, and only then turns the result back into prose. The pipeline is always the same:</p>
+
+<blockquote class="pull">Natural language &rarr; code &rarr; reasoning over code &rarr; answer.</blockquote>
+
+<p>Sometimes the middle step is literal Python. More often it is an unwritten program: a structure of variables, conditions and loops that lives in the model&rsquo;s activations rather than on the page. Either way, the conversation is only the interface. The work happens underneath, in something that looks far more like logic than like language.</p>
+
+<h2>Compression is intelligence</h2>
+
+<p>Why would a system trained only to predict the next token end up like this? Because prediction is compression. To predict a sequence well, you must find the regularities that generated it, and finding regularities is exactly what it means to compress. This is an old idea in computer science. Kolmogorov defined the complexity of an object as the length of the shortest program that produces it; Solomonoff turned that into a theory of induction; the Hutter Prize has, for two decades, rewarded better compression of Wikipedia on the explicit premise that compressing knowledge well and understanding it well are the same achievement.</p>
+
+<p>Read the definition again: <em>the shortest program</em>. The deepest formal account we have of what it means to understand data is phrased in terms of code.</p>
+
+<h2>Code is compression</h2>
+
+<p>Programming, seen from this angle, is the art of compressing thought. A loop replaces a million cases. A function replaces every repetition of a procedure. An abstraction replaces a whole family of special situations with one rule and a parameter. A good program is a theory of a problem written so precisely that a machine can execute it.</p>
+
+<p>Natural language is a lossy, redundant, beautifully ambiguous encoding of the same thing. It is optimised for humans persuading, comforting and coordinating with one another, not for being executed. So when a model compresses the entire written record of humanity, the representation it is pushed toward is not prose. It is something closer to the compact, executable structure that prose was gesturing at all along.</p>
+
+<h2>Reasoning is code generation</h2>
+
+<p>This explains several things that otherwise look like coincidences. Training on code makes models better at reasoning tasks that have nothing to do with software. Chain-of-thought helps because it gives the model room to write its program out step by step. Tool use feels natural to these systems because calling a calculator or an interpreter is not a new skill, only the externalisation of something they were already doing inside.</p>
+
+<p>Reasoning, in other words, is not a mysterious faculty layered on top of language. It is program synthesis: building a small machine that maps the premises to the conclusion, then running it.</p>
+
+<h2>Code is the native language of intelligence</h2>
+
+<p>Humans did not invent logic; we discovered that we could write it down. Mathematics, formal grammar and programming languages are successive attempts to find a notation close enough to how reasoning actually works that it can be checked and shared. Large language models suggest that, when you optimise hard enough for prediction, a learning system converges on that same substrate from the other direction. Language is how intelligence speaks. Code is how it thinks.</p>
+
+<h2>Every prompt is a programming task</h2>
+
+<p>If this is right, three consequences follow.</p>
+
+<p>For users, a prompt is a specification. Vague prompts get vague programs. The best prompt writers already behave like good engineers: they state inputs, constraints and the expected output, and they test.</p>
+
+<p>For researchers, the question &ldquo;does the model understand?&rdquo; becomes more tractable: does it construct the right program, and does it execute it faithfully? Hallucination is often a program that compiles but encodes the wrong theory.</p>
+
+<p>For safety, which is my own field, the frame is sobering. If every prompt is a program, then every jailbreak is a form of code injection, and alignment starts to look less like teaching manners and more like building a type system: rules that make certain programs impossible to construct in the first place.</p>
+
+<p>We thought we were teaching machines to speak our language. It turns out they were translating it into theirs. The sooner we treat the conversation as the surface of a computation, the sooner we will understand what we have built, and how to keep it safe.</p>
+</div>
+<footer class="post-end"><span class="kicker">More essays</span><ul><li><a href="./the-last-great-compression.html">The Last Great Compression</a></li><li><a href="./the-unflattering-mirror.html">The Unflattering Mirror</a></li></ul><a href="../blog.html">← All posts</a></footer>
+</article>
+</main>
+<footer class="site-footer"><span>© 2026 Xingjun Ma · Fudan University</span><span><a href="mailto:xingjunma@fudan.edu.cn">xingjunma@fudan.edu.cn</a> · <a href="https://scholar.google.com/citations?user=XQViiyYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://github.com/xingjunm/" target="_blank" rel="noopener">GitHub</a></span></footer>
+</body>
+</html>

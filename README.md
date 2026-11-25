@@ -10,10 +10,10 @@ Run `python3 -m http.server 8000` from this directory and open http://localhost:
 
 - `index.html`: biography, research, opportunities, news, books, and service.
 - `publications.html`: bibliography. Each paper is an `<li class="publication">` inside a year section. Search and counts update automatically. Add a matching year link when adding a new year.
-- `blog.html`: empty page reserved for future posts.
+- `blog.html`: blog index. Each post is a page in `blog/` with its illustration in `assets/img/blog/`; add a card to `blog.html` for each new post.
 - `alumni.html`: alumni names, types, enrollment years, graduation years, and destinations; sorted by enrollment year (newest first).
 - `news.html`: historical updates from 2017–2021.
-- `assets/css/academic.css`: shared responsive styling.
+- `assets/css/academic.css`: shared responsive styling (Editorial design: Newsreader + Libre Franklin from Google Fonts, Georgia/Helvetica fallbacks).
 - `assets/js/academic.js`: optional publication search. All content remains readable without JavaScript.
 
 Navigation and footer are plain HTML in each page; update them together when adding a page. Use the canonical `.html` filenames for internal links; obsolete redirect pages have been removed.
@@ -28,4 +28,4 @@ The GitHub Actions workflow publishes the static files on pushes to `main` or `m
 
 ## Essential image
 
-`assets/img/xxx.png` is an essential personal image explicitly requested by the site owner. Preserve the original file unchanged and keep it visible on the homepage between the title and biography. Do not remove or replace it during redesigns. Its public URL is https://xingjunm.github.io/assets/img/xxx.png.
+`assets/img/xxx.png` is an essential personal image explicitly requested by the site owner. Preserve the original file unchanged and keep it visible on the homepage, at the top of the masthead above the name (Editorial design, Nov 2026). Do not remove or replace it during redesigns. Its public URL is https://xingjunm.github.io/assets/img/xxx.png.
