@@ -188,7 +188,7 @@ a.paper-title:hover { color: var(--acc); }
 .paper-resource { white-space: nowrap; margin-left: 6px; font: 600 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
 .paper-details { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft); }
 .paper-authors strong { color: var(--ink); }
-.paper-venue b { font-weight: 400; font-style: italic; color: var(--ink); }
+.paper-venue b { font-weight: 600; font-style: italic; color: var(--ink); }
 .publication-note { color: var(--acc); font-style: italic; }
 #no-results { text-align: center; font-style: italic; color: var(--mute); }
 
