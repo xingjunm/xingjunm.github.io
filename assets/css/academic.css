@@ -229,8 +229,8 @@ a.paper-title:hover { color: var(--acc); }
   .masthead { padding-top: 40px; }
   .bio { font-size: 19px; }
   .research-list { grid-template-columns: 1fr; gap: 14px; }
-  .news-list, .news-page .document-header + h3 { border-top: 0; padding-top: 0; }
-.news-page .document-page > ul { columns: 1; }
+  .news-page .document-header + h3 { border-top: 0; padding-top: 0; }
+  .news-list, .news-page .document-page > ul { columns: 1; }
   .publication-tools { grid-template-columns: 1fr; }
   .publication-tools p { margin: 2px 0 0; }
 }
